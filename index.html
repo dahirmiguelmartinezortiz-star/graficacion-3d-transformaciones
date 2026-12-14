@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 3: Graficación y Transformaciones 3D</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Contenedor del Lienzo de Dibujo -->
+    <div id="canvas-container">
+        <canvas id="lienzo3D" width="600" height="500"></canvas>
+        <div class="canvas-info">
+            <span id="badgeFigura">Pirámide Cuadrada (5V, 8A)</span>
+            <span id="badgeStats">5 Vértices | 8 Aristas</span>
+        </div>
+        <div class="canvas-hints">
+            <span>🖱️ <b>Scroll:</b> Zoom cámara</span>
+            <span>🖱️ <b>Click Izq + Arrastre:</b> Mover cámara</span>
+            <span>🖱️ <b>Click Der + Arrastre:</b> Mover figura</span>
+        </div>
+    </div>
+
+    <!-- Panel Lateral de Controles Interactivos -->
+    <div class="panel">
+        <h2>Unidad 3: Graficación 3D</h2>
+
+        <!-- SELECTOR DE FIGURA (Rúbrica Parte 1) -->
+        <h3>Primitiva Geométrica</h3>
+        <div class="control-group">
+            <label for="selectorFigura">Seleccionar Figura:</label>
+            <select id="selectorFigura">
+                <option value="piramide" selected>Opción A: Pirámide base cuadrada (5V, 8A)</option>
+                <option value="octaedro">Opción C: Octaedro regular (6V, 12A)</option>
+                <option value="prisma">Opción B: Prisma triangular (6V, 9A)</option>
+                <option value="cubo">Modelo Base: Cubo clásico (8V, 12A)</option>
+            </select>
+        </div>
+
+        <!-- RETO: AUTO-ROTACIÓN -->
+        <h3>Animación Continua (Reto)</h3>
+        <div class="control-group">
+            <button id="btnAutoRotacion" class="btn-animacion">▶ Iniciar Auto-Rotación (Yaw)</button>
+        </div>
+        
+        <!-- 3.3.1 TRASLACIÓN (-400 a 400) -->
+        <h3>3.3.1 Traslación (Tx, Ty, Tz)</h3>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="tx">Traslación X (Tx):</label>
+                <input type="number" id="num_tx" class="num-input" min="-400" max="400" value="0">
+            </div>
+            <input type="range" id="tx" min="-400" max="400" value="0">
+        </div>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="ty">Traslación Y (Ty):</label>
+                <input type="number" id="num_ty" class="num-input" min="-400" max="400" value="0">
+            </div>
+            <input type="range" id="ty" min="-400" max="400" value="0">
+        </div>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="tz">Traslación Z (Tz):</label>
+                <input type="number" id="num_tz" class="num-input" min="-400" max="400" value="0">
+            </div>
+            <input type="range" id="tz" min="-400" max="400" value="0">
+        </div>
+
+        <!-- 3.3.2 ESCALAMIENTO -->
+        <h3>3.3.2 Escalamiento (Sx, Sy, Sz)</h3>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="sx">Escala X (Sx):</label>
+                <input type="number" id="num_sx" class="num-input" min="0.1" max="5" step="0.1" value="1.0">
+            </div>
+            <input type="range" id="sx" min="0.2" max="3" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="sy">Escala Y (Sy):</label>
+                <input type="number" id="num_sy" class="num-input" min="0.1" max="5" step="0.1" value="1.0">
+            </div>
+            <input type="range" id="sy" min="0.2" max="3" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="sz">Escala Z (Sz):</label>
+                <input type="number" id="num_sz" class="num-input" min="0.1" max="5" step="0.1" value="1.0">
+            </div>
+            <input type="range" id="sz" min="0.2" max="3" step="0.1" value="1">
+        </div>
+
+        <!-- 3.3.3 ROTACIÓN -->
+        <h3>3.3.3 Rotación (Rx, Ry, Rz)</h3>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="rx">Rotación X (Pitch):</label>
+                <input type="number" id="num_rx" class="num-input" min="-360" max="360" value="20">
+            </div>
+            <input type="range" id="rx" min="-180" max="180" value="20">
+        </div>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="ry">Rotación Y (Yaw):</label>
+                <input type="number" id="num_ry" class="num-input" min="-360" max="360" value="30">
+            </div>
+            <input type="range" id="ry" min="-180" max="180" value="30">
+        </div>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="rz">Rotación Z (Roll):</label>
+                <input type="number" id="num_rz" class="num-input" min="-360" max="360" value="0">
+            </div>
+            <input type="range" id="rz" min="-180" max="180" value="0">
+        </div>
+
+        <!-- 3.3.4 SESGADO -->
+        <h3>3.3.4 Sesgado / Shear (Sh-XY, Sh-XZ)</h3>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="shxy">Sesgado XY:</label>
+                <input type="number" id="num_shxy" class="num-input" min="-2" max="2" step="0.1" value="0.0">
+            </div>
+            <input type="range" id="shxy" min="-1" max="1" step="0.1" value="0">
+        </div>
+        <div class="control-group">
+            <div class="control-header">
+                <label for="shxz">Sesgado XZ:</label>
+                <input type="number" id="num_shxz" class="num-input" min="-2" max="2" step="0.1" value="0.0">
+            </div>
+            <input type="range" id="shxz" min="-1" max="1" step="0.1" value="0">
+        </div>
+
+        <!-- CONTROLES DE CÁMARA DIRECTOS -->
+        <h3>Cámara & Vista</h3>
+        <div class="control-group">
+            <button id="btnResetCamara" class="btn-secundario">Restablecer Cámara y Controles</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
